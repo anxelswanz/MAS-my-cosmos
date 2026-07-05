@@ -1,0 +1,142 @@
+@import "@xyflow/react/dist/style.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui,
+    "Segoe UI", sans-serif;
+  color: #f2f0ff; /* Starlight */
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+/* Deep Space shell with a fixed nebula field behind everything (Doc §01/§03). */
+body {
+  background-color: #07080f;
+  background-image:
+    radial-gradient(1200px 720px at 78% -8%, rgba(124, 92, 255, 0.22), transparent 60%),
+    radial-gradient(900px 620px at 8% 108%, rgba(95, 208, 255, 0.12), transparent 55%),
+    radial-gradient(700px 520px at 60% 60%, rgba(165, 140, 255, 0.08), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* ── React Flow: recolour the light chrome into deep space ─────────────── */
+.react-flow__attribution {
+  display: none;
+}
+.react-flow__node {
+  font-family: inherit;
+}
+.react-flow__handle {
+  opacity: 0;
+}
+/* Agent circles expose their connect handles so you can draw a collaboration link between two
+   agents (Doc: @ 多个做同一任务需先连边). Faint by default, brighter on hover. */
+.react-flow__node-agent .react-flow__handle {
+  opacity: 0.35;
+  width: 9px;
+  height: 9px;
+  background: #a58cff;
+  border: 2px solid #13162b;
+  transition: opacity 0.15s, box-shadow 0.15s;
+}
+.react-flow__node-agent:hover .react-flow__handle {
+  opacity: 1;
+  box-shadow: 0 0 8px -1px rgba(165, 140, 255, 0.8);
+}
+.react-flow__edge-path {
+  stroke: #3a3f66;
+}
+.react-flow__edge.selected .react-flow__edge-path,
+.react-flow__edge:focus .react-flow__edge-path {
+  stroke: #7c5cff;
+}
+.react-flow__controls {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 18px 60px -12px rgba(3, 4, 12, 0.85),
+    0 0 0 1px rgba(124, 92, 255, 0.12);
+}
+.react-flow__controls-button {
+  background: #13162b;
+  border-bottom: 1px solid #2a2e4e;
+  color: #f2f0ff;
+}
+.react-flow__controls-button:hover {
+  background: #1b1f3b;
+}
+.react-flow__controls-button svg {
+  fill: #a58cff;
+}
+
+/* Status glow around an agent circle */
+@keyframes cosmos-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--glow);
+  }
+  70% {
+    box-shadow: 0 0 0 12px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+.cosmos-glow {
+  animation: cosmos-pulse 1.8s ease-out infinite;
+}
+
+/* Animated "···" for the live "正在执行任务" indicator. */
+.cosmos-dots::after {
+  content: "";
+  animation: cosmos-dots 1.4s steps(1, end) infinite;
+}
+@keyframes cosmos-dots {
+  0% { content: ""; }
+  25% { content: "·"; }
+  50% { content: "··"; }
+  75%, 100% { content: "···"; }
+}
+
+/* Nebula wash for the canvas viewport (sits under the React Flow dots). */
+.cosmos-canvas {
+  background:
+    radial-gradient(80% 60% at 70% 0%, rgba(124, 92, 255, 0.14), transparent 60%),
+    radial-gradient(70% 55% at 15% 100%, rgba(95, 208, 255, 0.08), transparent 55%),
+    #07080f;
+}
+
+/* Slim, brand-tinted scrollbars for the dark panels. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2e4e transparent;
+}
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #2a2e4e;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #3a3f66;
+  background-clip: content-box;
+}
+
+/* Text selection in brand violet. */
+::selection {
+  background: rgba(124, 92, 255, 0.35);
+  color: #f2f0ff;
+}

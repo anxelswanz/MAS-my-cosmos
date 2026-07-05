@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "ls /Users/ronghuizhong/.my-cosmos/teams/cosmos/workspace/ 2>/dev/null | head -30",
+      "cd /Users/ronghuizhong/Documents/project/my_cosmos/app && ls package.json",
+      "cd /Users/ronghuizhong/Documents/project/my_cosmos/app && grep -r \"list_agents\\|invoke\" src/lib/api.ts src/lib/"
+    ]
+  }
+}
